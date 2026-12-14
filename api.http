@@ -1,0 +1,38 @@
+@host = http://localhost:3000
+
+### 1. Create a task (201)
+# @name create
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{ "title": "Finish report", "description": "CSE assignment", "dueDate": "2026-12-20" }
+
+###
+@id = {{create.response.body.id}}
+
+### Create without a title (400)
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{ "description": "no title" }
+
+### 2. Get all tasks (200)
+GET {{host}}/api/tasks
+
+### Get completed tasks only (200)
+GET {{host}}/api/tasks?completed=true
+
+### 3. Get one task (200)
+GET {{host}}/api/tasks/{{id}}
+
+### Get a task that does not exist (404)
+GET {{host}}/api/tasks/000000000000000000000000
+
+### 4. Update a task (200)
+PATCH {{host}}/api/tasks/{{id}}
+Content-Type: application/json
+
+{ "isCompleted": true }
+
+### 5. Delete a task (204)
+DELETE {{host}}/api/tasks/{{id}}
